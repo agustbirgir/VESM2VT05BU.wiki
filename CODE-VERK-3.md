@@ -1,3 +1,4 @@
+mynd af verkefni [her](https://github.com/agustbirgir/VESM2VT05BU/blob/master/verk_3.jpg)
 #include <CapacitiveSensor.h>
 CapacitiveSensor capSensor = CapacitiveSensor(4,2);
 
