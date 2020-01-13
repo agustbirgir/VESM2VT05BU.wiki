@@ -1,4 +1,4 @@
-hér er kóðinn og hér er [mynd]() af verkefnið
+hér er kóðinn og hér er [mynd](https://github.com/agustbirgir/VESM2VT05BU/blob/master/IMG_0575.jpg) af verkefnið
 
 int xPin = A1;
 int yPin = A0;
