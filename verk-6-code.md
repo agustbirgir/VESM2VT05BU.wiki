@@ -1,3 +1,4 @@
+
 #include "SevSeg.h"
 SevSeg sevseg;
 
@@ -21,6 +22,7 @@ void setup(){
   pinMode(buttonPin, INPUT_PULLUP);
   Serial.begin(9600);
   lastButtonState = LOW;
+  randomSeed(analogRead(0));
 }
 
 void loop(){
@@ -34,33 +36,17 @@ void loop(){
 
   if(buttonState == HIGH){
      Serial.println("on");
-     lastButtonState = HIGH;
-     buttonPushCounter++;
-     if(counter < max_long_val)
-       counter++;
-     buttonPushCounter %= 9;
+     //lastButtonState = HIGH;
+     //buttonPushCounter++;
+     //if(counter < max_long_val)
+       //counter++;
+     //buttonPushCounter %= 7;
+     //buttonPushCounter = (buttonPushCounter % 6) + 1;
+   for (int i = 0; i < 20; i++){
+     buttonPushCounter = random(1,7);
      sevseg.setNumber(buttonPushCounter, 1);    
      sevseg.refreshDisplay();     
-     delay(100 - (counter%99));
-     }
-  
-  else{
-     Serial.println("off");
-     if(lastButtonState == HIGH){
-       Serial.println("in");
-       buttonPushCounter++;
-       buttonPushCounter %= 7;
-       if(buttonPushCounter == 0)
-         buttonPushCounter = 1;
-       counter--;
-       sevseg.setNumber(buttonPushCounter, 1);    
-       sevseg.refreshDisplay();
-       delay(100 - (counter%99));
-       if(counter == 0){
-         lastButtonState = LOW;
-         sevseg.setNumber(buttonPushCounter, 0);
-         sevseg.refreshDisplay();         
-         }
-       }
-     }
+     delay(100);
+   }
+}
 }
